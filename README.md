@@ -8,11 +8,10 @@ institutional memory, retrieves governing procedures, assesses risk, takes non-s
 actions, and generates a structured shift handover — all gated by an explicit Safety Governor that keeps it
 away from physical plant control.
 
-Built for Google's All Things Agentic Hackathon 2026, Fortified Enterprise Fleet category. Submission
-deadline **August 31, 2026, 5:00 PM PT**; the $150 Google Cloud credit request form closes **August 28,
-2026, 12:00 PM PT** ([request form](https://forms.gle/riGhgDSHkHeMx8Ca6)) — request credits before then if
-you haven't. Both dates verified live against the [official rules](https://allthingsagentichackathon.devpost.com/rules)
-on 2026-08-25.
+Built for Google's All Things Agentic Hackathon 2026, Fortified Enterprise Fleet category. The submission
+deadline was **August 31, 2026, 5:00 PM PT**; the Google Cloud credit request deadline was **August 28,
+2026, 12:00 PM PT**. These historical dates were checked against the
+[official rules](https://allthingsagentichackathon.devpost.com/rules) on 2026-08-25.
 
 **Current build status: Phase 6.1 — compliance and smoke-test readiness.** The system is described
 accurately as **7 specialised agents + 1 deterministic Safety Governor** (never "8 LLM agents" — the
@@ -22,7 +21,9 @@ zero credentials, 100% reproducible) and `GOOGLE_ADK_GEMINI` (genuine `google-ad
 gated to Gemini 3.5+ per hackathon rules, mocked in the automated test suite since this build environment
 cannot reach Google's API — see `docs/GOOGLE_PROVIDER.md`). `backend/.env` now loads automatically. SQLite
 persistence, FastAPI backend, and the Next.js/TypeScript/Tailwind operations dashboard are all real and
-tested (106 backend tests passing; frontend typecheck/build/lint all clean). `POST /api/demo/start` runs
+tested (107 backend tests passed locally on December 1, 2026; earlier frontend typecheck/build/lint were clean).
+Tests force the deterministic provider and an in-memory database regardless of local `.env` settings.
+`POST /api/demo/start` runs
 the canonical scenario progressively over ~8-15 seconds so the dashboard is actually watchable, not just
 correct. See
 [Google technologies used](#google-technologies-used) for exactly what's real vs. not-yet-built.
